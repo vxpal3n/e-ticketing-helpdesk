@@ -9,7 +9,7 @@ class AppColors {
   static const Color primaryDark = Color(0xFF3730A3);
   static const Color secondary = Color(0xFF0D9488); // Teal for accents
 
-  // --- Status Colors (Penting untuk Tiket) ---
+  // --- Status Colors ---
   static const Color success = Color(0xFF10B981); // Resolved / Closed
   static const Color warning = Color(0xFFF59E0B); // In Progress
   static const Color error = Color(0xFFEF4444);   // Open / High Priority

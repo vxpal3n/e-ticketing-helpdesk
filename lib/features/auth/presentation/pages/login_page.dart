@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../providers/auth_provider.dart';
 import 'register_page.dart';
 import 'reset_password_page.dart';
@@ -31,7 +32,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         );
 
     if (success && mounted) {
-      // Navigasi ke Main Layout (Dashboard)
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (_) => const MainLayout()),
@@ -39,8 +39,9 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: const Text('Login Gagal. Pastikan data terisi.'),
+          content: Text('Login Gagal. Pastikan Email & Password benar.', style: GoogleFonts.inter(color: Colors.white)),
           backgroundColor: Theme.of(context).colorScheme.error,
+          behavior: SnackBarBehavior.floating,
         ),
       );
     }
@@ -60,7 +61,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // --- Logo / Icon ---
                 Icon(
                   Icons.support_agent_rounded,
                   size: 80,
@@ -70,23 +70,19 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 Text(
                   'Welcome Back',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: GoogleFonts.inter(fontSize: 28, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Sign in to your helpdesk account',
+                  'Sign in to your account',
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
-                      ),
+                  style: GoogleFonts.inter(fontSize: 14, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6)),
                 ),
                 const SizedBox(height: 48),
 
-                // --- Form ---
                 TextFormField(
                   controller: _emailController,
+                  style: GoogleFonts.inter(),
                   decoration: const InputDecoration(
                     labelText: 'Email Address',
                     prefixIcon: Icon(Icons.email_outlined),
@@ -97,6 +93,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: _obscurePassword,
+                  style: GoogleFonts.inter(),
                   decoration: InputDecoration(
                     labelText: 'Password',
                     prefixIcon: const Icon(Icons.lock_outline),
@@ -107,44 +104,34 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                   ),
                 ),
                 
-                // --- Forgot Password ---
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
                     onPressed: () {
                       Navigator.push(context, MaterialPageRoute(builder: (_) => const ResetPasswordPage()));
                     },
-                    child: const Text('Forgot Password?'),
+                    child: Text('Forgot Password?', style: GoogleFonts.inter(fontWeight: FontWeight.w600)),
                   ),
                 ),
                 const SizedBox(height: 24),
 
-                // --- Login Button ---
                 ElevatedButton(
                   onPressed: isLoading ? null : _handleLogin,
                   child: isLoading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                        )
-                      : const Text('Sign In'),
+                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                      : Text('Sign In', style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
                 const SizedBox(height: 24),
 
-                // --- Register Link ---
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text(
-                      "Don't have an account?",
-                      style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6)),
-                    ),
+                    Text("Don't have an account?", style: GoogleFonts.inter(color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6))),
                     TextButton(
                       onPressed: () {
                         Navigator.push(context, MaterialPageRoute(builder: (_) => const RegisterPage()));
                       },
-                      child: const Text('Register', style: TextStyle(fontWeight: FontWeight.bold)),
+                      child: Text('Register', style: GoogleFonts.inter(fontWeight: FontWeight.bold)),
                     ),
                   ],
                 ),

@@ -5,6 +5,9 @@ import '../constants/app_colors.dart';
 class AppTheme {
   AppTheme._();
 
+  // --- HELPER FONT JETBRAINS MONO ---
+  static TextStyle get monoTextStyle => GoogleFonts.jetBrainsMono();
+
   // --- LIGHT THEME ---
   static ThemeData get lightTheme {
     return ThemeData(
@@ -18,6 +21,7 @@ class AppTheme {
         surface: AppColors.surfaceLight,
         error: AppColors.error,
       ),
+      // Menggunakan INTER untuk seluruh UI dasar
       textTheme: GoogleFonts.interTextTheme().apply(
         bodyColor: AppColors.textPrimaryLight,
         displayColor: AppColors.textPrimaryLight,
@@ -59,7 +63,8 @@ class AppTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          // Inter Medium (500) untuk Label Button
+          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -78,6 +83,7 @@ class AppTheme {
         surface: AppColors.surfaceDark,
         error: AppColors.error,
       ),
+      // Menggunakan INTER untuk seluruh UI dasar mode gelap
       textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme).apply(
         bodyColor: AppColors.textPrimaryDark,
         displayColor: AppColors.textPrimaryDark,
@@ -119,7 +125,8 @@ class AppTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          // Inter Medium (500) untuk Label Button
+          textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
     );

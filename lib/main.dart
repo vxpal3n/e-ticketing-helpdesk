@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_provider.dart';
 import 'features/auth/presentation/pages/login_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
@@ -36,7 +37,7 @@ class DummySplashScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('E-Ticketing'),
+        title: Text('E-Ticketing', style: GoogleFonts.inter(fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
             icon: Icon(isDark ? Icons.light_mode : Icons.dark_mode),
@@ -52,37 +53,29 @@ class DummySplashScreen extends ConsumerWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                Icons.support_agent_rounded,
-                size: 100,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              Icon(Icons.support_agent_rounded, size: 100, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 24),
               Text(
                 'Helpdesk Support System',
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
                 'Melayani keluhan IT dengan cepat dan tepat.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
-                ),
+                style: GoogleFonts.inter(fontSize: 14, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6)),
               ),
               const SizedBox(height: 48),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
-                onPressed: () {
+                  onPressed: () {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (_) => const LoginPage()),
                     );
                   },
-                  child: const Text('Mulai Sekarang'),
+                  child: Text('Mulai Sekarang', style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 16)),
                 ),
               ),
             ],

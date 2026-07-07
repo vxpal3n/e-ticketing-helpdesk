@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
 import '../providers/auth_provider.dart';
 
 class ResetPasswordPage extends ConsumerStatefulWidget {
@@ -17,7 +18,11 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
 
     if (success && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tautan reset password telah dikirim ke email Anda.')),
+        SnackBar(
+          content: Text('Tautan reset password telah dikirim.', style: GoogleFonts.inter(color: Colors.white)),
+          backgroundColor: Colors.green,
+          behavior: SnackBarBehavior.floating,
+        ),
       );
       Navigator.pop(context);
     }
@@ -30,7 +35,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Reset Password'),
+        title: Text('Reset Password', style: GoogleFonts.inter(fontWeight: FontWeight.bold)),
       ),
       body: SafeArea(
         child: Padding(
@@ -38,46 +43,32 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Icon(
-                Icons.lock_reset_rounded,
-                size: 64,
-                color: Theme.of(context).colorScheme.primary,
-              ),
+              Icon(Icons.lock_reset_rounded, size: 64, color: Theme.of(context).colorScheme.primary),
               const SizedBox(height: 24),
               Text(
                 'Forgot your password?',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                style: GoogleFonts.inter(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 8),
               Text(
                 'Enter your email address below and we will send you a link to reset your password.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6),
-                    ),
+                style: GoogleFonts.inter(fontSize: 14, color: Theme.of(context).colorScheme.onSurface.withOpacity(0.6)),
               ),
               const SizedBox(height: 32),
               TextFormField(
                 controller: _emailController,
-                decoration: const InputDecoration(
-                  labelText: 'Email Address',
-                  prefixIcon: Icon(Icons.email_outlined),
-                ),
+                style: GoogleFonts.inter(),
+                decoration: const InputDecoration(labelText: 'Email Address', prefixIcon: Icon(Icons.email_outlined)),
                 keyboardType: TextInputType.emailAddress,
               ),
               const SizedBox(height: 32),
               ElevatedButton(
                 onPressed: isLoading ? null : _handleReset,
                 child: isLoading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                      )
-                    : const Text('Send Reset Link'),
+                    ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
+                    : Text('Send Reset Link', style: GoogleFonts.inter(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
             ],
           ),
